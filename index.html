@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKDEVELOPER AI Opposite Big/Small</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+        background: #000;
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 50px 70px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 0 50px rgba(255,255,255,0.1);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255,255,255,0.15);
+        transition: all 0.3s ease;
+    }
+
+    .container:hover {
+        box-shadow: 0 0 70px rgba(255,255,255,0.18);
+        transform: scale(1.02);
+    }
+
+    h1 {
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin-bottom: 25px;
+        color: #fff;
+    }
+
+    input {
+        width: 250px;
+        padding: 12px 20px;
+        border-radius: 12px;
+        border: 2px solid #fff;
+        background: #111;
+        color: #fff;
+        font-size: 18px;
+        text-align: center;
+        outline: none;
+        transition: 0.3s ease;
+    }
+
+    input:focus {
+        border-color: #888;
+        box-shadow: 0 0 20px rgba(255,255,255,0.2);
+    }
+
+    button {
+        margin-top: 20px;
+        width: 200px;
+        background: #fff;
+        color: #000;
+        padding: 12px 20px;
+        font-size: 18px;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        font-weight: 700;
+        transition: 0.3s ease;
+    }
+
+    button:hover {
+        background: #ddd;
+        transform: scale(1.05);
+    }
+
+    #resultBox {
+        margin-top: 40px;
+        padding: 30px 40px;
+        border-radius: 20px;
+        background: rgba(255,255,255,0.06);
+        box-shadow: 0 0 40px rgba(255,255,255,0.1);
+        border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    #number {
+        font-size: 26px;
+        margin-bottom: 10px;
+        color: #ddd;
+    }
+
+    #result {
+        font-size: 60px;
+        font-weight: 900;
+        text-shadow: 0 0 20px #aaa;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>QUANTUM REACTOR MOD</h1>
+
+    <input type="number" id="userInput" placeholder="ENTER 3 PERIOD LAST" maxlength="3">
+
+    <br>
+    <button onclick="calculate()">PREDICT</button>
+
+    <div id="resultBox">
+        <div id="number">Number: --</div>
+        <div id="result">--</div>
+    </div>
+</div>
+
+<script>
+    // ENTER key trigger
+    document.getElementById("userInput").addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            calculate();
+        }
+    });
+
+    function calculate() {
+        const input = document.getElementById("userInput").value.trim();
+
+        if (input.length !== 3 || isNaN(input)) {
+            alert("Please enter a valid 3-digit number!");
+            return;
+        }
+
+        const digits = input.split("").map(Number);
+        const firstSum = digits.reduce((a, b) => a + b, 0);
+        const secondSum = firstSum.toString().split("").map(Number)
+                            .reduce((a, b) => a + b, 0);
+
+        const normalResult = secondSum >= 5 ? "Big" : "Small";
+        const oppositeResult = normalResult === "Big" ? "Small" : "Big";
+
+        document.getElementById("number").textContent = "Number: " + secondSum;
+        document.getElementById("result").textContent = oppositeResult.toUpperCase();
+    }
+</script>
+
+</body>
+</html>
